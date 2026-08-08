@@ -297,7 +297,7 @@ export default function ProductDetailView({
               </div>
 
               {hasEmbroidery && (
-                <div className="embro-inputs" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.9fr 0.9fr', gap: '10px', marginTop: '12px' }}>
+                <div className="embro-inputs">
                   <input 
                     type="text"
                     className="input" 
@@ -638,7 +638,7 @@ export default function ProductDetailView({
           <div className="grid-2">
             <div className="card" style={{ padding: '24px', borderLeft: '4px solid var(--milvus-gold)', borderRight: 'none', borderTop: 'none', borderBottom: 'none', background: 'var(--white)' }}>
               <span className="eyebrow" style={{ color: 'var(--milvus-gold)' }}>Milvus President Pack</span>
-              <h3 className="serif" style={{ fontSize: '24px', margin: '8px 0' }}>The Chairman Set</h3>
+              <h3 className="serif" style={{ fontSize: '24px', margin: '8px 0' }}>Executive Set</h3>
               <p className="muted" style={{ fontSize: '13px' }}>Combo cao cấp đầy đủ cho CEO - sản phẩm bạn đang xem được bao gồm sẵn trong set.</p>
               <div style={{ display: 'grid', gap: '8px', margin: '16px 0', fontSize: '13px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed var(--border-light)', paddingBottom: '6px' }}>

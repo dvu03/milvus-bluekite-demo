@@ -13,6 +13,14 @@ export default function MobileMenu({ isOpen, onClose, onNavigate, onOpenQuiz }) 
           Trang chủ
         </button>
 
+        <button 
+          className="mobile-nav-link" 
+          onClick={() => { onNavigate('products'); onClose(); }}
+          style={{ color: 'var(--milvus-gold)', fontWeight: '800' }}
+        >
+          Tất cả sản phẩm
+        </button>
+
         {/* Milvus Accordion */}
         <details className="mobile-accordion">
           <summary className="mobile-accordion-title">MILVUS</summary>

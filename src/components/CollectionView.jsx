@@ -101,7 +101,7 @@ export default function CollectionView({
             </div>
 
             {/* Collection Switcher Chips */}
-            <div className="tier-switcher" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '24px' }}>
+            <div className="tier-switcher" style={{ marginTop: '24px' }}>
               <button 
                 className={`tier-chip ${collectionId === 'president' ? 'active' : ''}`}
                 style={{ 
@@ -315,14 +315,14 @@ export default function CollectionView({
           )}
 
           {/* Bundle Strip (Combo gợi ý) */}
-          <div className="bundle-strip card" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: '24px', alignItems: 'center', background: 'linear-gradient(135deg, #FFFFFF 0%, #F7F5F0 100%)', border: '1px solid var(--border-light)', borderRadius: '16px', padding: '30px', margin: '60px 0', boxShadow: '0 8px 24px rgba(0,0,0,0.02)' }}>
+          <div className="bundle-strip card" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F7F5F0 100%)', border: '1px solid var(--border-light)', borderRadius: '16px', padding: '30px', margin: '60px 0', boxShadow: '0 8px 24px rgba(0,0,0,0.02)' }}>
             <div className="strip-icon" style={{ width: '58px', height: '58px', borderRadius: '12px', backgroundColor: collection.accentColor, color: '#fff', display: 'grid', placeItems: 'center', fontSize: '26px' }}>
               {collectionId === 'president' ? '♛' : collectionId === 'theclub' ? '⛳' : collectionId === 'office' ? '💼' : '⚡'}
             </div>
             <div className="strip-copy" style={{ textAlign: 'left' }}>
               <div className="eyebrow" style={{ color: collection.accentColor, fontSize: '10px' }}>ĐỀ XUẤT CHO BẠN</div>
               <h3 className="serif" style={{ fontSize: '22px', margin: '4px 0 8px' }}>
-                {collectionId === 'president' ? 'The Chairman Set — Combo đầy đủ cho CEO' : collectionId === 'theclub' ? 'Golf Day Pack — Sẵn sàng cho Clubhouse' : collectionId === 'office' ? 'Startup Must-Pick — Đứng dáng & Tiết kiệm' : 'Smart Work Set — 5 ngày tối giản'}
+                {collectionId === 'president' ? 'Executive Set — Combo đầy đủ cho CEO' : collectionId === 'theclub' ? 'Golf Day Pack — Sẵn sàng cho Clubhouse' : collectionId === 'office' ? 'Startup Must-Pick — Đứng dáng & Tiết kiệm' : 'Smart Work Set — 5 ngày tối giản'}
               </h3>
               <p className="muted" style={{ fontSize: '13px' }}>
                 {collectionId === 'president' ? 'The Lincoln + Sơ mi lụa + Hộp quà President cao cấp. Tiết kiệm 15% so với mua lẻ.' : collectionId === 'theclub' ? 'The Eisenhower + The Ford Active Polo + phụ kiện golf. Tiết kiệm 15%.' : collectionId === 'office' ? 'Kennedy Polo x2 + Quần tây Truman. Tiết kiệm 20%.' : 'Polo Tech Sport x2 + Short co giãn. Combo tối ưu di chuyển.'}

@@ -85,7 +85,7 @@ export default function ProductsDiscoveryView({
 
       {/* Collection switcher chips */}
       <div className="container" style={{ marginTop: '30px', textAlign: 'center' }}>
-        <div className="tier-switcher" style={{ display: 'inline-flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+        <div className="tier-switcher" style={{ justifyContent: 'center' }}>
           {collectionsList.map(col => (
             <button
               key={col.id}
