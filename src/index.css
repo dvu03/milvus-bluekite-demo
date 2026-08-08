@@ -1373,14 +1373,6 @@ p.lead {
 
 .mobile-quick-add-btn {
   display: none;
-  background-color: var(--milvus-navy);
-  color: var(--white);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: var(--r-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 /* Bundle Preview Set Cards */
@@ -3271,7 +3263,23 @@ p.lead {
     font-size: 26px;
   }
   .mobile-quick-add-btn {
-    display: block; /* Touch friendly quick add button visible */
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50% !important;
+    background-color: #0C2340 !important; /* Deep navy */
+    color: var(--white) !important;
+    border: none !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    position: absolute;
+    bottom: 2px;
+    right: 0px;
+    box-shadow: 0 2px 8px rgba(12, 35, 64, 0.12);
+    z-index: 10;
   }
   .product-hover-actions {
     display: none !important; /* Hide hover actions on touch screens */
@@ -3412,9 +3420,6 @@ p.lead {
 @media (max-width: 768px) {
   .product-hover-overlay-bar {
     display: none !important;
-  }
-  .mobile-quick-add-btn {
-    display: block !important;
   }
 }
 
