@@ -83,17 +83,24 @@ export default function ProductCard({
       </div>
 
       {/* Info Block (Minimalist & Spacing Focused) */}
-      <div className="product-card-info-box" style={{ paddingTop: '14px', position: 'relative', paddingRight: '42px' }}>
+      <div className="product-card-info-box" style={{ paddingTop: '14px', position: 'relative' }}>
         <span className="eyebrow product-card-collection-tag" style={{ color: 'var(--muted)', fontSize: '11px', display: 'block', marginBottom: '4px' }}>
           {product.brand} · {product.collection === 'president' ? 'President' : product.collection === 'theclub' ? 'The Club' : product.collection === 'office' ? 'Office' : 'Tech Sport'}
         </span>
         <h4 className="serif product-card-name" style={{ fontSize: '15px', color: 'var(--milvus-navy)', margin: '0 0 6px', fontWeight: '400', lineHeight: '1.4' }}>
           {product.name}
         </h4>
-        <div className="product-card-price-row" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+        <div className="product-card-price-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px' }}>
           <span className="product-card-price" style={{ fontSize: '14px', fontWeight: '700', color: 'var(--milvus-navy)' }}>
             {product.price.toLocaleString('vi-VN')}đ
           </span>
+          <button 
+            className="mobile-quick-add-btn"
+            onClick={handleQuickAddClick}
+            aria-label="Thêm vào giỏ"
+          >
+            +
+          </button>
         </div>
 
         {/* Color swatches dots */}
@@ -113,15 +120,6 @@ export default function ProductCard({
             ></span>
           ))}
         </div>
-
-        {/* Mobile quick add button */}
-        <button 
-          className="mobile-quick-add-btn"
-          onClick={handleQuickAddClick}
-          aria-label="Thêm vào giỏ"
-        >
-          +
-        </button>
       </div>
     </article>
   );

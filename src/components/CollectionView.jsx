@@ -315,7 +315,7 @@ export default function CollectionView({
           )}
 
           {/* Bundle Strip (Combo gợi ý) */}
-          <div className="bundle-strip card" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F7F5F0 100%)', border: '1px solid var(--border-light)', borderRadius: '16px', padding: '30px', margin: '60px 0', boxShadow: '0 8px 24px rgba(0,0,0,0.02)' }}>
+          <div className="bundle-strip card" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F7F5F0 100%)', border: '1px solid var(--border-light)', borderRadius: '16px', padding: '24px', margin: '32px 0', boxShadow: '0 8px 24px rgba(0,0,0,0.02)' }}>
             <div className="strip-icon" style={{ width: '58px', height: '58px', borderRadius: '12px', backgroundColor: collection.accentColor, color: '#fff', display: 'grid', placeItems: 'center', fontSize: '26px' }}>
               {collectionId === 'president' ? '♛' : collectionId === 'theclub' ? '⛳' : collectionId === 'office' ? '💼' : '⚡'}
             </div>
@@ -335,8 +335,8 @@ export default function CollectionView({
 
           {/* Cross sell directory link */}
           {crossSells.length > 0 && (
-            <div className="collection-cross-sell card" style={{ marginTop: '80px', border: '1px solid var(--border-light)', background: 'var(--white)' }}>
-              <div className="cross-sell-inner grid-2" style={{ padding: '30px' }}>
+            <div className="collection-cross-sell card" style={{ marginTop: '40px', border: '1px solid var(--border-light)', background: 'var(--white)' }}>
+              <div className="cross-sell-inner grid-2" style={{ padding: '24px' }}>
                 <div className="cross-sell-copy" style={{ textAlign: 'left' }}>
                   <span className="eyebrow" style={{ color: collection.accentColor }}>CÓ THỂ BẠN CŨNG THÍCH</span>
                   <h3 className="serif" style={{ fontSize: '28px', margin: '8px 0 12px' }}>
@@ -366,22 +366,16 @@ export default function CollectionView({
                      'Khám phá Bluekite Office →'}
                   </button>
                 </div>
-                <div className="cross-sell-products grid-2 grid-mobile-2">
+                <div className="cross-sell-products grid-2 grid-mobile-2" style={{ gap: '12px' }}>
                   {crossSells.map(prod => (
-                    <div 
-                      key={prod.id} 
-                      className="cross-sell-prod-card"
-                      onClick={() => onNavigate('product', prod.slug)}
-                      style={{ cursor: 'pointer', border: '1px solid var(--border-light)', padding: '10px' }}
-                    >
-                      <div className="cross-sell-img-box" style={{ aspectRatio: '3/4', overflow: 'hidden', background: 'var(--bg-light)' }}>
-                        <img src={prod.images[0]} alt={prod.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      </div>
-                      <div className="cross-sell-details" style={{ marginTop: '8px' }}>
-                        <span className="prod-name" style={{ fontSize: '12px', fontWeight: '800', display: 'block' }}>{prod.name}</span>
-                        <span className="prod-price" style={{ fontSize: '11px', color: 'var(--muted)' }}>{prod.price.toLocaleString('vi-VN')}đ</span>
-                      </div>
-                    </div>
+                    <ProductCard 
+                      key={prod.id}
+                      product={prod}
+                      onNavigate={onNavigate}
+                      onOpenQuickView={onOpenQuickView}
+                      onToggleWishlist={onToggleWishlist}
+                      wishlist={wishlist}
+                    />
                   ))}
                 </div>
               </div>

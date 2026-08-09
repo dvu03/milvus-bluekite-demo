@@ -132,7 +132,7 @@ export default function HomepageView({
       {/* 1. Header is rendered in App.jsx */}
 
       {/* 2. Hero Campaign Section (Eton-Style Large Rotating Campaign Images) */}
-      <section className="hero-editorial-section" style={{ position: 'relative', height: '88vh', overflow: 'hidden', backgroundColor: '#000' }}>
+      <section className="hero-editorial-section">
         {/* Slide campaign images */}
         {HERO_SLIDES.map((slide, idx) => (
           <div
@@ -151,10 +151,9 @@ export default function HomepageView({
               className="premium-hero-img"
               style={{ 
                 width: '100%', 
-                height: '115%', // taller to support parallax translation
+                height: '100%', 
                 objectFit: 'cover', 
-                opacity: 0.85,
-                transform: `translateY(${window.innerWidth > 768 ? Math.min(scrollY * 0.12, 30) : 0}px)`
+                opacity: 0.85
               }} 
             />
           </div>
@@ -164,21 +163,21 @@ export default function HomepageView({
         <div className="hero-editorial-overlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.1) 100%)', zIndex: 2 }}></div>
         
         {/* Cinematic Content overlay */}
-        <div className="hero-editorial-content" style={{ position: 'absolute', bottom: '12%', left: '8%', right: '8%', color: 'var(--white)', zIndex: 10, maxWidth: '640px' }}>
+        <div className="hero-editorial-content">
           <span className="eyebrow hero-fade-1" style={{ color: 'var(--milvus-gold)', display: 'block', marginBottom: '12px', letterSpacing: '0.25em' }}>
             {HERO_SLIDES[currentSlide].badge}
           </span>
-          <h1 className="serif text-white hero-fade-2" style={{ fontSize: '56px', lineHeight: '1.1', margin: '0 0 16px', fontWeight: '400', letterSpacing: '-0.02em', whiteSpace: 'pre-line' }}>
+          <h1 className="hero-editorial-title hero-fade-2">
             {HERO_SLIDES[currentSlide].title}
           </h1>
-          <p className="lead text-white hero-fade-3" style={{ opacity: 0.9, marginBottom: '32px', fontSize: '16px', lineHeight: '1.6' }}>
+          <p className="lead text-white hero-editorial-desc hero-fade-3">
             {HERO_SLIDES[currentSlide].desc}
           </p>
-          <div className="hero-fade-4" style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-            <button className="btn btn-gold" style={{ padding: '16px 36px', fontSize: '13px' }} onClick={() => onNavigate('products')}>
+          <div className="hero-ctas hero-fade-4">
+            <button className="btn btn-gold" onClick={() => onNavigate('products')}>
               KHÁM PHÁ BỘ SƯU TẬP
             </button>
-            <button className="btn btn-outline" style={{ color: 'var(--white)', borderColor: 'var(--white)', padding: '16px 36px', fontSize: '13px' }} onClick={() => onNavigate('style-finder')}>
+            <button className="btn btn-outline" style={{ color: 'var(--white)', borderColor: 'var(--white)' }} onClick={() => onNavigate('style-finder')}>
               TÌM PHONG CÁCH CÁ NHÂN
             </button>
           </div>
@@ -203,8 +202,8 @@ export default function HomepageView({
       </section>
 
       {/* 3. Popular / Four Product Worlds Editorial Intro */}
-      <section className="section container" style={{ padding: '100px 24px 60px' }}>
-        <div className="sec-head text-center" style={{ maxWidth: '680px', margin: '0 auto 80px' }}>
+      <section className="section container" style={{ paddingBottom: '30px' }}>
+        <div className="sec-head text-center">
           <span className="eyebrow" style={{ color: 'var(--milvus-gold)' }}>Brand Gateway</span>
           <h2 className="serif" style={{ fontSize: '38px', marginTop: '10px' }}>Bản Sắc Hệ Sinh Thái Thời Trang</h2>
           <p className="lead" style={{ marginTop: '16px' }}>
@@ -245,13 +244,13 @@ export default function HomepageView({
 
             {/* Spotlight 2: The Club (Two-image grid layout) */}
             <div className="grid-2" style={{ gap: '48px', alignItems: 'center' }}>
-              <div style={{ order: 2 }}>
+              <div className="brand-gateway-visual-col">
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', maxHeight: '400px', overflow: 'hidden' }}>
                   <img src="/images/theclub_lifestyle.png" alt="Milvus The Club Golf" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   <img src="/images/bundle_golf.png" alt="Milvus The Club Detail" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
               </div>
-              <div style={{ order: 1 }}>
+              <div className="brand-gateway-text-col">
                 <span className="eyebrow" style={{ color: 'var(--milvus-gold)' }}>MILVUS THE CLUB</span>
                 <h4 className="serif" style={{ fontSize: '28px', marginTop: '4px', marginBottom: '16px' }}>Thể thao cao cấp ngoài văn phòng</h4>
                 <p className="muted" style={{ fontSize: '14px', lineHeight: '1.8', marginBottom: '24px' }}>
@@ -308,12 +307,12 @@ export default function HomepageView({
 
             {/* Spotlight 4: Tech Sport (Lifestyle image + technology callout) */}
             <div className="grid-2" style={{ gap: '48px', alignItems: 'center' }}>
-              <div style={{ order: 2 }}>
+              <div className="brand-gateway-visual-col">
                 <div className="look-img-wrapper" style={{ maxHeight: '420px', borderRadius: 0 }}>
                   <img src="/images/techsport_lifestyle.png" alt="Bluekite Tech Sport" />
                 </div>
               </div>
-              <div style={{ order: 1 }}>
+              <div className="brand-gateway-text-col">
                 <span className="eyebrow" style={{ color: 'var(--bluekite-blue)' }}>BLUEKITE TECH SPORT</span>
                 <h4 className="serif" style={{ fontSize: '28px', marginTop: '4px', marginBottom: '16px' }}>Thể thao công nghệ dệt dẻo dai</h4>
                 <p className="muted" style={{ fontSize: '14px', lineHeight: '1.8', marginBottom: '20px' }}>
@@ -364,9 +363,9 @@ export default function HomepageView({
       </section>
 
       {/* 5. Best Sellers Grid (Product Chapter) */}
-      <section className="section" style={{ padding: '100px 24px' }}>
+      <section className="section">
         <div className="container">
-          <div className="sec-head text-center" style={{ maxWidth: '680px', margin: '0 auto 60px' }}>
+          <div className="sec-head text-center">
             <span className="eyebrow">Best Sellers</span>
             <h2>Những sản phẩm bán chạy nhất</h2>
           </div>
@@ -412,7 +411,7 @@ export default function HomepageView({
       </section>
 
       {/* 6. Shop by Occasion / Lifestyles */}
-      <section className="section section-alt" style={{ padding: '100px 24px' }}>
+      <section className="section section-alt">
         <div className="container">
           <div className="sec-head">
             <span className="eyebrow">Lifestyle Occasions</span>
@@ -458,8 +457,8 @@ export default function HomepageView({
       </section>
 
       {/* 7. Complete the Look Outfit Customizer */}
-      <section className="section container" style={{ padding: '100px 24px' }}>
-        <div className="sec-head text-center" style={{ maxWidth: '680px', margin: '0 auto 60px' }}>
+      <section className="section container">
+        <div className="sec-head text-center">
           <span className="eyebrow">Executive Monday Setup</span>
           <h2>Trải Nghiệm Mua Sắm Trọn Bộ</h2>
           <p className="lead">
@@ -595,9 +594,9 @@ export default function HomepageView({
       </section>
 
       {/* 8. Suggested Combo Bundles (Bundle Preview) */}
-      <section className="section section-alt" style={{ padding: '100px 24px' }}>
+      <section className="section section-alt">
         <div className="container">
-          <div className="sec-head text-center" style={{ maxWidth: '680px', margin: '0 auto 60px' }}>
+          <div className="sec-head text-center">
             <span className="eyebrow">Premium Sets</span>
             <h2>Combo Tiết Kiệm Gợi Ý</h2>
             <p className="lead">Mua trọn bộ set đồ phối sẵn nhận ưu đãi chiết khấu trực tiếp và quà tặng hộp President sang trọng.</p>
@@ -637,8 +636,8 @@ export default function HomepageView({
       </section>
 
       {/* 9. Fabric / Material Story Section */}
-      <section className="section container" style={{ padding: '100px 24px' }}>
-        <div className="sec-head text-center" style={{ maxWidth: '680px', margin: '0 auto 80px' }}>
+      <section className="section container">
+        <div className="sec-head text-center">
           <span className="eyebrow">Material &amp; Craft</span>
           <h2>Chất Liệu Làm Nên Phong Cách</h2>
         </div>
@@ -689,7 +688,7 @@ export default function HomepageView({
       </section>
 
       {/* 10. Style Finder CTA Banner */}
-      <section className="section container" style={{ padding: '40px 24px' }}>
+      <section className="section container" style={{ paddingTop: '20px', paddingBottom: '20px' }}>
         <div 
           className="style-finder-banner card" 
           style={{ 
@@ -717,8 +716,8 @@ export default function HomepageView({
       </section>
 
       {/* 11. Journal Editorial Excerpts */}
-      <section className="section container" style={{ padding: '100px 24px' }}>
-        <div className="sec-head" style={{ marginBottom: '60px' }}>
+      <section className="section container">
+        <div className="sec-head">
           <span className="eyebrow">Editorial Journal</span>
           <h2>Bản tin thời trang &amp; Phong cách sống</h2>
         </div>
@@ -747,7 +746,7 @@ export default function HomepageView({
       </section>
 
       {/* 12. Newsletter / VIP Club Gifting Signup */}
-      <section className="section section-alt" style={{ padding: '100px 24px', borderTop: '1px solid var(--border)' }}>
+      <section className="section section-alt" style={{ borderTop: '1px solid var(--border)' }}>
         <div className="container text-center" style={{ maxWidth: '620px' }}>
           <span className="eyebrow" style={{ color: 'var(--milvus-gold)' }}>Milvus x Bluekite VIP Club</span>
           <h2 className="serif" style={{ fontSize: '36px', marginTop: '10px' }}>Gia nhập hội viên</h2>

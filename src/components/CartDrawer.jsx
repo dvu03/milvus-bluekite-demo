@@ -114,7 +114,7 @@ export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQty, on
                     <span className="prod-price" style={{ fontSize: '12px' }}>{prod.price.toLocaleString('vi-VN')}đ</span>
                   </div>
                   <button 
-                    className="mobile-quick-add-btn" 
+                    className="cart-suggestion-add-btn" 
                     style={{ fontSize: '10px', padding: '4px 8px' }}
                     onClick={(e) => {
                       e.stopPropagation();

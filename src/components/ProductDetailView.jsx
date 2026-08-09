@@ -25,6 +25,26 @@ export default function ProductDetailView({
   const [embroideryPosition, setEmbroideryPosition] = useState('Ngực trái');
   const [embroideryColor, setEmbroideryColor] = useState('Chỉ vàng');
 
+  const [showSticky, setShowSticky] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const mainCta = document.getElementById('pdp-main-add-to-cart');
+      if (mainCta) {
+        const rect = mainCta.getBoundingClientRect();
+        if (rect.bottom < 0) {
+          setShowSticky(true);
+        } else {
+          setShowSticky(false);
+        }
+      } else {
+        setShowSticky(window.scrollY > 600);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   // Complete the Look configuration
   const relatedIds = product.relatedProducts || [];
   const relatedItems = PRODUCTS.filter(p => relatedIds.includes(p.id));
@@ -257,7 +277,7 @@ export default function ProductDetailView({
 
             {/* Size Selectors */}
             <div className="pdp-selection-group">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+              <div className="pdp-size-label-row">
                 <span className="pdp-group-label" style={{ marginBottom: 0 }}>
                   Kích cỡ: <span className="pdp-group-value">{selectedSize || 'Chưa chọn'}</span>
                 </span>
@@ -342,6 +362,7 @@ export default function ProductDetailView({
             {/* Action Buttons */}
             <div className="pdp-main-ctas">
               <button 
+                id="pdp-main-add-to-cart"
                 className="btn btn-primary-milvus btn-block" 
                 onClick={handleAddToCart}
                 style={{ padding: '16px' }}
@@ -823,29 +844,37 @@ export default function ProductDetailView({
       )}
 
       {/* Mobile Sticky bottom CTA panel */}
-      <div className="pdp-mobile-sticky-bar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', background: '#fff', borderTop: '1px solid var(--border-light)', position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 1000, boxShadow: '0 -5px 15px rgba(0,0,0,0.05)' }}>
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-          <img 
-            src={product.images[selectedColorIdx] || product.images[0]} 
-            alt={product.name} 
-            style={{ width: '40px', height: '52px', objectFit: 'cover', background: 'var(--bg-light)' }} 
-          />
-          <div style={{ textAlign: 'left' }}>
-            <span style={{ fontSize: '12px', fontWeight: '800', display: 'block', color: 'var(--milvus-navy)' }}>{product.name}</span>
-            <span style={{ fontSize: '10px', color: 'var(--muted)' }}>
-              {product.colors[selectedColorIdx]?.name || 'Standard'} / {selectedSize || 'Chưa chọn size'}
+      {showSticky && (
+        <div className="pdp-mobile-sticky-bar">
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+            <img 
+              src={product.images[selectedColorIdx] || product.images[0]} 
+              alt={product.name} 
+              style={{ width: '36px', height: '48px', objectFit: 'cover', background: 'var(--bg-light)' }} 
+            />
+            <div style={{ textAlign: 'left' }}>
+              <span style={{ fontSize: '12px', fontWeight: '800', display: 'block', color: 'var(--milvus-navy)' }}>
+                {product.name.length > 18 ? product.name.substring(0, 16) + '...' : product.name}
+              </span>
+              <span style={{ fontSize: '10px', color: 'var(--muted)' }}>
+                {selectedSize || 'Chưa chọn size'}
+              </span>
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <span style={{ fontSize: '13px', fontWeight: '800', color: 'var(--milvus-navy)', marginRight: '4px' }}>
+              {product.price.toLocaleString('vi-VN')}đ
             </span>
+            <button 
+              className="btn btn-outline" 
+              style={{ height: '40px', display: 'flex', alignItems: 'center', padding: '0 12px', fontSize: '12px', margin: 0 }} 
+              onClick={handleAddToCart}
+            >
+              + Giỏ
+            </button>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <span style={{ fontSize: '14px', fontWeight: '800', color: 'var(--milvus-navy)', marginRight: '4px' }}>
-            {product.price.toLocaleString('vi-VN')}đ
-          </span>
-          <button className="btn btn-outline" style={{ padding: '8px 12px', fontSize: '12px' }} onClick={handleAddToCart}>
-            + Giỏ
-          </button>
-        </div>
-      </div>
+      )}
 
       {/* Size Guide modal */}
       {isSizeGuideOpen && (
